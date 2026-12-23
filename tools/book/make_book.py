@@ -59,6 +59,9 @@ def assets():
     if new(k, src('01')): sh('magick', src('01'), '-crop', '540x764+170+0', '+repage', *SHARP, '-resize', '1620x', '-unsharp', '0x1.6+0.8+0.01', '-quality', '92', k)
 MED = {'01': 'center', '03': 'center', '04': 'center', '08': 'center', '22': 'center', '07': 'west', '21': 'east', '16': 'east', '20': 'east', '15': 'east', '19': 'center'}
 
+# iconos oficiales de Creative Commons (mirrors.creativecommons.org/presskit/icons)
+CC = '<span class="cc">' + ''.join(f'<img src="cc_{i}.svg">' for i in ('cc', 'by', 'nc', 'nd')) + '</span>'
+
 def cmd(c, cls=''):
     c = html.escape(c, quote=False).replace(' · ', '<i>·</i>')
     return f'<code class="{cls}">{c}</code>'
@@ -136,7 +139,7 @@ class Book:
         blank()
         c = COPY[l]
         s.page(f'<div class="tp"><div class="t1">{u["pre"]}</div><div class="t2">The Hobbit</div><div class="t3">{u["sub"]}</div></div>'
-               f'<div class="imprint"><table>{"".join(f"<tr><td>{r}</td><td></td></tr>" for r in c["rows"])}</table><p>{c["c"]}{c["rights"]}</p><p>{c["disc"]}</p></div>', 'title', folio=False)
+               f'<div class="imprint"><table>{"".join(f"<tr><td>{a}</td><td>{b.replace(chr(37)+'CC'+chr(37), CC)}</td></tr>" for a, b in c["rows"])}</table><p>{c["c"]}{c["rights"]}</p><p>{c["disc"]}</p></div>', 'title', folio=False)
         blank()
         h, ps = INTRO[l]
         s.page(f'<div class="prose"><h1>{h}</h1>{"".join(f"<p>{x}</p>" for x in ps)}</div>', 'P')
@@ -164,6 +167,7 @@ class Book:
 
 def main():
     assets(); sh('cp', HERE + '/book.css', W + '/book.css')
+    for i in ('cc', 'by', 'nc', 'nd'): sh('cp', f'{HERE}/cc/{i}.svg', f'{W}/cc_{i}.svg')
     for l in sys.argv[1:] or ['es', 'en']:
         b = Book(l); f = f'{W}/{l}.html'; open(f, 'w').write(b.build())
         out = f'{OUT}/{UI[l]["title"].replace(" ", "_")}.pdf'

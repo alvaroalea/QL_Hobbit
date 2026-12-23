@@ -51,8 +51,7 @@ los módulos grandes (`characters.c`, `actions.c`, `parser.c`, `executor.c`).
 - [ ] Opcional: relleno en ensamblador (con su versión en C y su test).
 - [ ] Opcional: 128 KB (ver arriba).
 - [ ] Medir el uso real de pila (ahora 8 KB, el valor por omisión de c68).
-- [ ] Libro: rellenar los datos de la portadilla (autoría, ISBN, depósito
-      legal). Para imprenta faltan sangrado y más resolución: las acuarelas
+- [ ] Libro: para imprenta faltan sangrado y más resolución: las acuarelas
       quedan a unos 65-80 ppp reales a doble página.
 - [ ] La edición limpia se cuelga en algunas partidas (p. ej. semillas 60, 69,
       89 y 152 de `walk.py`): `end_text_line` no termina al imprimir la frase

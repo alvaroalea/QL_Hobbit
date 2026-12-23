@@ -31,3 +31,5 @@
 - Libro: rutas y datos contrastados con las guías de `reference/`, sin copiar
   su texto. La semilla de `walk.py` fija la partida; las cifras son de 100 y
   200 semillas. Para compilar el motor en Linux hizo falta `-std=gnu11`.
+- Los iconos de `tools/book/cc/` son los oficiales de Creative Commons, bajados
+  de `https://mirrors.creativecommons.org/presskit/icons/` (cc, by, nc, nd).

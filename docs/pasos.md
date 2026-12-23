@@ -72,3 +72,8 @@ probado en un QL real.**
     unió a `docs/` (del commit inicial): `notas.md` y `technical.md` están ahora
     en `docs/`. Rutas corregidas en `CLAUDE.md`, los README y los comentarios de
     `src/ql/plat_ql.c`; sin cambios de código, no se ha recompilado.
+21. **Portadilla del libro** (página 3, español e inglés): créditos, ISBN y
+    licencia CC BY-NC-ND 4.0 con sus cuatro iconos, sin líneas de rellenar. Los
+    dos PDF se han regenerado (80 páginas) y se ha revisado la página 3.
+    Después, «Todos los derechos reservados» pasó a «Algunos derechos
+    reservados», que es lo compatible con la licencia (decisión del usuario).

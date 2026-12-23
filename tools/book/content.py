@@ -276,7 +276,9 @@ CREDITS = {'es': ('Créditos y fuentes', [
   'The route in this book is its own. It was checked by playing version 1.2 for the ZX Spectrum with a program that followed these same instructions. %STATS%',
   'It was prepared with the help of <i>A Guide to Playing The Hobbit</i> by David Elkan (Melbourne House), Sophie Cheshire’s walkthrough (2001) and pobtastic’s annotated disassembly of the game.'])}
 
-COPY = {'es': dict(rows=['Texto y edición','Ilustraciones','Edición','ISBN','Depósito legal','Impreso en'], c='© ____ &nbsp;', rights='Todos los derechos reservados.',
+COPY = {'es': dict(rows=[('Texto y edición','Opus Five Six'),('Ilustraciones','Nano Banana Three Zero'),('Edición','Alvaro Alea'),('ISBN','NaN'),
+   ('Distribuido bajo','%CC% CC BY-NC-ND 4.0'),('Licencia','Atribución/Reconocimiento-NoComercial-SinDerivados 4.0 Internacional')], c='© 2026 Alvaro Alea. ', rights='Algunos derechos reservados.',
    disc='Libro no oficial. <i>The Hobbit</i> y sus personajes pertenecen a sus respectivos titulares, que no han participado en esta obra ni la respaldan.'),
- 'en': dict(rows=['Text and design','Illustrations','Edition','ISBN','Legal deposit','Printed in'], c='© ____ &nbsp;', rights='All rights reserved.',
+ 'en': dict(rows=[('Text and design','Opus Five Six'),('Illustrations','Nano Banana Three Zero'),('Editor','Alvaro Alea'),('ISBN','NaN'),
+   ('Distributed under','%CC% CC BY-NC-ND 4.0'),('Licence','Attribution-NonCommercial-NoDerivatives 4.0 International')], c='© 2026 Alvaro Alea. ', rights='Some rights reserved.',
    disc='An unofficial book. <i>The Hobbit</i> and its characters belong to their respective owners, who have not taken part in this work and do not endorse it.')}
