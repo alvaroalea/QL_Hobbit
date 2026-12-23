@@ -1,4 +1,4 @@
-# Built
+# Built (tmp/ is at the end)
 build/
 *.dSYM
 *.gcda
@@ -17,3 +17,4 @@ tools/mem.bin
 reference/
 
 .DS_Store
+tmp/

@@ -75,3 +75,6 @@ clean:
 	rm -rf $(BUILD)
 
 .PHONY: all test quick clean
+
+# The Sinclair QL port.
+include Makefile.ql
