@@ -55,6 +55,18 @@ go to `mdv2_`, which needs a formatted cartridge. Type as on the Spectrum; the c
 direction, ESC clears the line (at the title, it quits). After a picture the
 game waits for a key. Saving to microdrive is not yet verified.
 
+### Screenshots
+
+| Original | Extended |
+| :---: | :---: |
+| <img src="docs/capturas/1_carga_original.png" width="400" alt="Loading screen, original version"><br>Loading screen | <img src="docs/capturas/1_carga_extendida.png" width="400" alt="Loading screen, extended version"><br>Loading screen |
+| <img src="docs/capturas/2_tunel_original.png" width="400" alt="The comfortable tunnel (start), original version"><br>The comfortable tunnel (start) | <img src="docs/capturas/2_tunel_extendida.png" width="400" alt="The comfortable tunnel (start), extended version"><br>The comfortable tunnel (start) |
+| <img src="docs/capturas/3_claro_trolls_original.png" width="400" alt="The trolls' clearing, original version"><br>The trolls' clearing | <img src="docs/capturas/3_claro_trolls_extendida.png" width="400" alt="The trolls' clearing, extended version"><br>The trolls' clearing |
+| <img src="docs/capturas/4_sendero_trolls_original.png" width="400" alt="The path with trolls' footprints, original version"><br>The path with trolls' footprints | <img src="docs/capturas/4_sendero_trolls_extendida.png" width="400" alt="The path with trolls' footprints, extended version"><br>The path with trolls' footprints |
+
+Taken in sQLux, at the same places in the game. The texts and pictures shown
+belong to their owners.
+
 More (in Spanish): [plan and pending](docs/devel.md), [steps](docs/pasos.md),
 [internals](docs/technical.md).
 

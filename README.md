@@ -41,6 +41,17 @@ microdrive.
 Después de cada dibujo el juego espera una tecla. Guardar en microdrive está
 sin verificar.
 
+### Capturas
+| Original | Extendida |
+| :---: | :---: |
+| <img src="docs/capturas/1_carga_original.png" width="400" alt="Pantalla de carga, versión original"><br>Pantalla de carga | <img src="docs/capturas/1_carga_extendida.png" width="400" alt="Pantalla de carga, versión extendida"><br>Pantalla de carga |
+| <img src="docs/capturas/2_tunel_original.png" width="400" alt="El túnel confortable (inicio), versión original"><br>El túnel confortable (inicio) | <img src="docs/capturas/2_tunel_extendida.png" width="400" alt="El túnel confortable (inicio), versión extendida"><br>El túnel confortable (inicio) |
+| <img src="docs/capturas/3_claro_trolls_original.png" width="400" alt="El claro de los trolls, versión original"><br>El claro de los trolls | <img src="docs/capturas/3_claro_trolls_extendida.png" width="400" alt="El claro de los trolls, versión extendida"><br>El claro de los trolls |
+| <img src="docs/capturas/4_sendero_trolls_original.png" width="400" alt="El sendero con huellas de troll, versión original"><br>El sendero con huellas de troll | <img src="docs/capturas/4_sendero_trolls_extendida.png" width="400" alt="El sendero con huellas de troll, versión extendida"><br>El sendero con huellas de troll |
+
+Tomadas en sQLux, en los mismos sitios del juego. Los textos y dibujos que se ven
+son de sus propietarios.
+
 ### Libro
 `/usr/bin/python3 tools/book/make_book.py` crea en `extended/libro/` los PDF
 «Jugando a The Hobbit» y «Playing The Hobbit» (las acuarelas y la solución

@@ -77,3 +77,10 @@ probado en un QL real.**
     dos PDF se han regenerado (80 páginas) y se ha revisado la página 3.
     Después, «Todos los derechos reservados» pasó a «Algunos derechos
     reservados», que es lo compatible con la licencia (decisión del usuario).
+22. **Capturas para el README** (`docs/capturas/`, 8 PNG): pantalla de carga,
+    túnel inicial, claro de los trolls y sendero de los trolls, en la versión
+    original y en la extendida. Hechas con `tests/sqlux_run.py` en sQLux
+    (640 KB, `SPEED = 1.0`) desde el `build/ql/hobbit.win` ya existente, sin
+    recompilar, en la pausa tras cada dibujo. De 512×256 a 1024×768 por
+    repetición de puntos (proporción 4:3). Órdenes: OPEN DOOR, EAST, EAST, NORTH.
+    La misma tabla, en inglés, en `README.en.md`.
