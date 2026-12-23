@@ -41,13 +41,18 @@ microdrive.
 Después de cada dibujo el juego espera una tecla. Guardar en microdrive está
 sin verificar.
 
+### Libro
+`/usr/bin/python3 tools/book/make_book.py` crea en `extended/libro/` los PDF
+«Jugando a The Hobbit» y «Playing The Hobbit» (las acuarelas y la solución
+del juego). Necesita tus imágenes en `extended/`, ImageMagick y Chrome.
+
 ## Ordenador (SDL)
 `make` y `build/hobbit-clean-sdl "tu cinta.tzx"`; detalles en el README en
 inglés.
 
 ## Documentación
 [Plan y pendientes](docs/devel.md) · [pasos](docs/pasos.md) ·
-[tripas](doc/technical.md) · [notas](doc/notas.md) ·
+[tripas](docs/technical.md) · [notas](docs/notas.md) ·
 [edición limpia](docs/CLEAN.md)
 
 ## Licencia

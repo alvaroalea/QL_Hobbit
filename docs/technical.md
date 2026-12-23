@@ -100,3 +100,15 @@ vacía como `mdv2_`), sin límite de tamaño y con escritura.
 `sqlux_run.py` necesita el sQLux de la herramienta MCP (`SQLUX_MCP_DIR`).
 `tests/core.sh` usa `HOBBIT_MODES=fixed`: la opción `--original-bugs` no está
 soportada en el port (la ventana de memoria no lo permite).
+
+## Libro (`tools/book/`)
+- `content.py`: textos y pasos en los dos idiomas. `make_book.py`: láminas con
+  ImageMagick, HTML y PDF con Chrome. `book.css`: maquetación.
+- `build_player.sh`: compila en `tmp/libro/b` las variantes interactivas de
+  `hobbit-clean` y `hobbit-ref` (una orden por stdin, localización por stdout).
+- `walk.py s A B`: juega la ruta del libro con las semillas A..B-1;
+  `walk.py t N`: transcripción. `HOBBIT_BIN=…/hobbit-refi` usa el Z80 original.
+- Mecánicas averiguadas: `SOUTHWEST` entero se lee como `SOUTH` (usar `SW`);
+  el anillo dura de 2 a unos 10 turnos; en el bosque, si otro temporizador
+  vence en el mismo turno en que se sale, los ojos matan (de ahí quitarse el
+  anillo antes).

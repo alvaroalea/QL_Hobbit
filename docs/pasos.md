@@ -62,3 +62,13 @@ probado en un QL real.**
     `reference/`; los pasos anteriores ya las citan en su sitio nuevo). En git van
     solo los `.png` de `extended/gimp`; `acuarela/` y los `.xcf` están en
     `.gitignore` (decisión del usuario).
+19. **Libro en PDF** (`tools/book/` → `extended/libro/`, fuera de git): 80
+    páginas A4, español e inglés, con las 24 acuarelas y la solución paso a
+    paso. La ruta pasa por las 23 localizaciones con imagen y se comprobó en el
+    PC con un autómata (`tools/book/walk.py`), sin guardar nunca: 49 de 100
+    partidas ganadas con el código Z80 original y 129 de 200 con la edición
+    limpia. No se ha jugado la ruta en sQLux ni en un QL real.
+20. **Una sola carpeta de documentación**: `doc/` (creada el 23-12-2026) se
+    unió a `docs/` (del commit inicial): `notas.md` y `technical.md` están ahora
+    en `docs/`. Rutas corregidas en `CLAUDE.md`, los README y los comentarios de
+    `src/ql/plat_ql.c`; sin cambios de código, no se ha recompilado.

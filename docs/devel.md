@@ -24,6 +24,8 @@ imágenes → memoria → velocidad → documentación.
 | Versión extendida como segundo ejecutable (`hobbit_x`) | El original queda igual; las imágenes son del usuario |
 | Imágenes en LZ4, una por fichero, descomprimidas en ensamblador a pantalla | 56 % del tamaño y 0,17 s por imagen; ver docs/asm/unpack.md |
 | Ninguna estructura de los datos se recorre con `sizeof` ni `puntero++` | c68 redondea los tamaños a par |
+| Libro: HTML + Chrome sin ventana, textos en `tools/book/content.py` | Dobles páginas exactas y un solo contenido para los dos idiomas |
+| Libro: solo comandos comprobados con el motor, con el mensaje que hay que esperar | El juego es aleatorio: una lista fija de órdenes falla |
 | Requisito: ampliación de memoria (mínimo 160 KB en total) | En 128 KB no cabe: ver abajo |
 
 ## 128 KB: por qué no
@@ -49,3 +51,9 @@ los módulos grandes (`characters.c`, `actions.c`, `parser.c`, `executor.c`).
 - [ ] Opcional: relleno en ensamblador (con su versión en C y su test).
 - [ ] Opcional: 128 KB (ver arriba).
 - [ ] Medir el uso real de pila (ahora 8 KB, el valor por omisión de c68).
+- [ ] Libro: rellenar los datos de la portadilla (autoría, ISBN, depósito
+      legal). Para imprenta faltan sangrado y más resolución: las acuarelas
+      quedan a unos 65-80 ppp reales a doble página.
+- [ ] La edición limpia se cuelga en algunas partidas (p. ej. semillas 60, 69,
+      89 y 152 de `walk.py`): `end_text_line` no termina al imprimir la frase
+      de un personaje. Sin investigar; el QL usa el mismo código de base.

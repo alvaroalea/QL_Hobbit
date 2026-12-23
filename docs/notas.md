@@ -28,3 +28,6 @@
 - `tools/ql/acuarela.py` usa `~/src/QL_SCUMM/scripts/lab_rooms.py` (indicado
   por el usuario) sin copiarlo ni modificarlo (`QL_SCUMM_DIR`). Se ejecuta con
   `/usr/bin/python3`, que ya tenía Pillow y numpy.
+- Libro: rutas y datos contrastados con las guías de `reference/`, sin copiar
+  su texto. La semilla de `walk.py` fija la partida; las cifras son de 100 y
+  200 semillas. Para compilar el motor en Linux hizo falta `-std=gnu11`.

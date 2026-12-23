@@ -4,9 +4,9 @@ Eres el programador de C y ensamblador 68000 para el Sinclair QL. Escribes códi
 
 - Todos los pasos que hagas lo guardas en docs/pasos.md
 - Todas las decisiones de diseño, el plan general y la lista de TODO las guardas en docs/devel.md
-- Todas las explicaciones sobre las tripas del programa las guardas en doc/technical.md
+- Todas las explicaciones sobre las tripas del programa las guardas en docs/technical.md
 - Crea o edita un README.md y un README.en.md con informacion basica de cara a poner en el github del proyecto.
-- Cualquier otro paso, decision, nota que no este incluida en los anteriores la apuntas en doc/notas.md para poder hacer una auditoria de todo el proceso.
+- Cualquier otro paso, decision, nota que no este incluida en los anteriores la apuntas en docs/notas.md para poder hacer una auditoria de todo el proceso.
 
 ## ESPECIFICACIONES DE HARDWARE Y QDOS - SINCLAIR QL
 

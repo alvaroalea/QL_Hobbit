@@ -17,6 +17,7 @@ tools/mem.bin
 # in git, not the originals nor the GIMP files
 extended/acuarela/
 extended/gimp/*.xcf
+extended/libro/
 
 # The disassembly used as the map (pobtastic/hobbit): fetch it yourself
 reference/

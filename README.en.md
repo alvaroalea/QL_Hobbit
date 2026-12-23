@@ -44,6 +44,10 @@ in `extended/gimp/`), `make images` also puts `hobbit_x` on the floppy and the
 hard disk: it loads LZ4-packed pictures instead of drawing them, and the `boot`
 program asks which to run.
 
+**Book:** `/usr/bin/python3 tools/book/make_book.py` builds two PDFs in
+`extended/libro/` (English and Spanish): the watercolours plus a step-by-step
+solution. It needs your pictures in `extended/`, ImageMagick and Chrome.
+
 Boot from the image (`boot` loads and runs the game). The data file is found
 with the SuperBASIC variable `D$` (default `mdv1_`). Games are saved as
 `hobbit_sav` on the same drive, except when started from microdrive: then they
@@ -52,7 +56,7 @@ direction, ESC clears the line (at the title, it quits). After a picture the
 game waits for a key. Saving to microdrive is not yet verified.
 
 More (in Spanish): [plan and pending](docs/devel.md), [steps](docs/pasos.md),
-[internals](doc/technical.md).
+[internals](docs/technical.md).
 
 ---
 

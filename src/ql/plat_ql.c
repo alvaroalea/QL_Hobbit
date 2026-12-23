@@ -20,10 +20,10 @@
 #include "unpack.h"
 #endif
 
-long _stack = 8192L;             /* c68's default; see doc/technical.md */
+long _stack = 8192L;             /* c68's default; see docs/technical.md */
 /* c68 allocates in _memincr pieces and gives up, silently, unless
  * _memqdos bytes stay free for QDOS: with little memory both must be small
- * (the game runs with a 16K expansion; see doc/technical.md). */
+ * (the game runs with a 16K expansion; see docs/technical.md). */
 long _memincr = 512L;
 long _memqdos = 1024L;
 void (*_consetup)() = NULL;      /* no console window of c68's: it would
