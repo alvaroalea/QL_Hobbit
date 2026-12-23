@@ -25,3 +25,6 @@
   SuperBASIC, sobre una copia de prueba: el juego nunca formatea.
 - sQLux admite `DEVICE = mdv1,carpeta/,clean,qdos-like` (indicado por el
   usuario): sirve para probar la escritura, aunque no respeta el tamaño.
+- `tools/ql/acuarela.py` usa `~/src/QL_SCUMM/scripts/lab_rooms.py` (indicado
+  por el usuario) sin copiarlo ni modificarlo (`QL_SCUMM_DIR`). Se ejecuta con
+  `/usr/bin/python3`, que ya tenía Pillow y numpy.

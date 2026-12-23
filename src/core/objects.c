@@ -65,7 +65,7 @@ uint16_t object_action_entry(const ObjectRecord *o, uint8_t action) {
 
 uint16_t find_character(uint8_t id) {
   uint16_t r = CHARACTER_TABLE;
-  while (mem[r] != id && mem[r] != CHARACTER_END) r = (uint16_t)(r + sizeof(CharacterRecord));
+  while (mem[r] != id && mem[r] != CHARACTER_END) r = (uint16_t)(r + CHARACTER_SIZE);
   return r;
 }
 

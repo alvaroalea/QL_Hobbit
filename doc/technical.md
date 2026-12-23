@@ -53,6 +53,33 @@ pulsada», con `KEYROW`. Cursores = 5-8 del original; ESC borra la línea (y en
 el título sale a SuperBASIC). Tras cada dibujo el juego espera una tecla, como
 el original: esa pulsación no se escribe.
 
+## Imágenes compuestas y modificadas
+- 22 entradas en la tabla (`$CC00`). Dos reutilizan los datos de otra,
+  entrando en mitad de ella: la 13 (mazmorra de los trasgos) dibuja su parte
+  y sigue con la 31 (mazmorra oscura); la 5 (claro de los trolls) dibuja el
+  caldero y sigue con la 28 (claro de los elfos). Cada una con sus colores.
+- Al amanecer, el juego cambia los colores de la imagen 5 (`$A9A8`), y cada
+  partida nueva los vuelve a poner en negro (`$6C3A`). El original escribe en
+  los datos; aquí los datos no están en memoria, así que `recolour_picture()`
+  los aplica al leer la imagen.
+- `tools/ql/pictures_png.py CINTA DIR` las saca todas a PNG (después de
+  `tests/pictures.sh` y `make images`).
+
+## Versión extendida
+`hobbit_x` es el mismo programa compilado con `-DPICTURE_FILES`: `drawing.c`
+no lleva el intérprete de dibujos y pide la imagen por su número (posición en
+la tabla desde 1; la 23 es el claro de día) a `plat_show_picture`, que lee
+`hobbit_pNN` y lo descomprime sobre las 128 líneas de arriba. A oscuras, zona
+en negro. `hobbit_p00` es la pantalla de carga (32 KB), que muestra el propio
+programa. Cadena: PNG → `png2ql.py` (bytes de pantalla: byte par `GFGFGFGF`,
+impar `RBRBRBRB`, 4 puntos) → `lz4pack.py` (un bloque LZ4 por fichero).
+
+## c68 y las estructuras
+c68 redondea `sizeof` a par: `PictureEntry` (3) mide 4, `CharacterRecord` y
+`TimedEvent` (7) miden 8. Las tablas de los datos se recorren con
+`*_SIZE`. `tests/layout.sh` comprueba los campos y `tests/core_ql.sh` compara
+el juego compilado con c68 con el de gcc.
+
 ## Partida guardada
 `hobbit_sav` (3274 bytes): los cuatro bloques que el original grababa en cinta,
 en el mismo orden. El primero abre el fichero y el último lo cierra.

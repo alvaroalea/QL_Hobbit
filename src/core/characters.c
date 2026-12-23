@@ -772,7 +772,7 @@ static bool inside_something(uint16_t record) {
 void characters_act(void) {
   uint16_t at;
   note_your_location();
-  for (at = CHARACTER_TABLE; mem[at] != 0xFF; at += 7) {
+  for (at = CHARACTER_TABLE; mem[at] != 0xFF; at += CHARACTER_SIZE) {
   uint16_t record;
     CharacterRecord *ch = character_at(at);
     uint8_t failures = 0;
@@ -1273,8 +1273,7 @@ void day_dawns(void) {
   mem[V_OUTPUT_ON] = 1;
   print_message(0xB30B, NULL); /* "day dawns" */
   picture = word_at((uint16_t)(find_in_table(PICTURES, 0x05, NULL) + 1));
-  mem[picture] = 0x05;
-  mem[(uint16_t)(picture + 1)] = 0x28;
+  recolour_picture(picture, 0x05, 0x28);
 }
 
 /* $A9BD (the trolls' script): in the clearing, a troll speaks. */

@@ -16,6 +16,9 @@
 #include "../core/game.h"
 #include "../core/platform.h"
 #include "vid.h"
+#ifdef PICTURE_FILES
+#include "unpack.h"
+#endif
 
 long _stack = 8192L;             /* c68's default; see doc/technical.md */
 /* c68 allocates in _memincr pieces and gives up, silently, unless
@@ -161,7 +164,9 @@ static void full_name(char *out, const char *name) {
 /* It stays open: the pictures are read from it as they are wanted, unless
  * there was memory for all of them (above 128K). */
 static chanid_t dat;
+#ifndef PICTURE_FILES
 static char *pictures;
+#endif
 
 static void read_data(uint16_t at, uint8_t *to, uint16_t len) {
   unsigned long pos = at - MEM_BASE;
@@ -170,14 +175,43 @@ static void read_data(uint16_t at, uint8_t *to, uint16_t len) {
 }
 
 uint16_t plat_picture(uint16_t data, uint16_t len) {
+#ifndef PICTURE_FILES
   if (pictures)
     memcpy(mem + PICTURE_BUF, pictures + (data - PICTURE_BUF), len);
   else
+#endif
     read_data(data, mem + PICTURE_BUF, len);
   return PICTURE_BUF;
 }
 
 void plat_reload(uint16_t start, uint16_t len) { read_data(start, mem + start, len); }
+
+#ifdef PICTURE_FILES
+/* ---------- the picture files ----------
+ * hobbit_pNN, beside the game: an LZ4 block of the screen's bytes, unpacked
+ * straight into it. 00 is the loading screen (the whole screen), 01-23 the
+ * location pictures (its top 128 lines). */
+#define SCREEN ((unsigned char *)0x20000L)
+#define PACKED_MAX 32767 /* io_fstrg's most; the largest is under 20K */
+
+static void show_file(int n, unsigned size) {
+  static unsigned char packed[PACKED_MAX];
+  char name[48], file[12];
+  chanid_t ch;
+  int got;
+  strcpy(file, "hobbit_p00");
+  file[8] = (char)('0' + n / 10);
+  file[9] = (char)('0' + n % 10);
+  full_name(name, file);
+  ch = io_open(name, 1L);
+  if (ch < 0) return; /* no file: the screen stays as it is */
+  got = io_fstrg(ch, (timeout_t)-1, packed, (short)PACKED_MAX);
+  io_close(ch);
+  if (got > 0) unpack(packed, SCREEN, SCREEN + size);
+}
+
+void plat_show_picture(int n) { show_file(n, 128u * VID_PIC_ROWS); }
+#endif
 
 /* ---------- the saved game ---------- */
 
@@ -248,12 +282,14 @@ static int load_data(void) {
   dat = io_open(name, 1L);
   if (dat < 0) return 0;
   if (io_fstrg(dat, (timeout_t)-1, image, (short)LOAD_SIZE) != LOAD_SIZE) return 0;
+#ifndef PICTURE_FILES
   /* all the pictures, if they fit with room to spare */
   pictures = mt_alchp(DATA_END - PICTURE_BUF, &got, (jobid_t)-1);
   if ((long)pictures <= 0)
     pictures = NULL;
   else
     read_data(PICTURE_BUF, (uint8_t *)pictures, DATA_END - PICTURE_BUF);
+#endif
   return 1;
 }
 
@@ -279,6 +315,9 @@ int main(void) {
   }
   mem = (uint8_t *)image - MEM_BASE;
   original_bugs = 0;
+#ifdef PICTURE_FILES
+  show_file(0, 32768u); /* the loading screen, until the title's key */
+#endif
   if (setjmp(restart) == 0) game_start(); /* never returns */
   for (;;)
     if (setjmp(restart) == 0) game_restart();

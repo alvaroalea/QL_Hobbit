@@ -35,7 +35,7 @@ static uint8_t pristine[0x10000];
 static void load_window(const char *path) {
   long page = sysconf(_SC_PAGESIZE);
   size_t len = ((MEM_SIZE + page - 1) / page) * page;
-  uint8_t *p = mmap(NULL, len + 0x10000, PROT_NONE, MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
+  uint8_t *p = mmap(NULL, len + 0x20000, PROT_NONE, MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
   FILE *f = fopen(path, "rb");
   if (p == MAP_FAILED || mprotect(p + 0x10000, len, PROT_READ | PROT_WRITE)) abort();
   if (!f || fread(pristine + MEM_BASE, 1, DATA_SIZE, f) != DATA_SIZE) {
@@ -43,7 +43,9 @@ static void load_window(const char *path) {
     exit(1);
   }
   fclose(f);
-  mem = p + 0x10000 - MEM_BASE;
+  /* flush against the guard above: past either end of the window faults
+   * (below, after the rounding slack of less than a page) */
+  mem = p + 0x10000 + len - MEM_SIZE - MEM_BASE;
   memset(p + 0x10000, 0xAA, len);
   memcpy(mem + MEM_BASE, pristine + MEM_BASE, LOAD_SIZE);
 }

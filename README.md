@@ -23,6 +23,13 @@ SuperBASIC `D$` indica la unidad (por omisión `mdv1_`). La partida se guarda
 como `hobbit_sav` en la misma unidad, salvo si se arranca desde microdrive: en
 ese caso va a `mdv2_`, donde tiene que haber un cartucho ya formateado.
 
+### Versión extendida
+Con imágenes propias (PNG de 256×128 en colores del QL en `extended/gimp/`,
+ver `tools/ql/acuarela.py`), `make images` añade al disquete y al `.win` un
+segundo ejecutable, `hobbit_x`, que carga las imágenes de disco (comprimidas
+con LZ4) en vez de dibujarlas; el `boot` pregunta cuál arrancar. No cabe en el
+microdrive.
+
 | Tecla | Hace |
 | --- | --- |
 | letras, espacio, ENTER | escribir las órdenes (en inglés) |

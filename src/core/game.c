@@ -19,6 +19,7 @@ uint8_t *mem;
 int original_bugs;
 
 #include "characters.h"
+#include "drawing.h"
 #include "executor.h"
 #include "objects.h"
 #include "parser.h"
@@ -40,8 +41,6 @@ int original_bugs;
 #define GAME_LOCATIONS_LEN 0x05D9
 #define SAVED_VARS_HEAD 0xC9E2 /* 3 bytes saved in place of the variables' first 3 */
 
-#define LOCATION_GFX 0xCC00    /* [location][graphics data] triples */
-#define FIRST_LOCATION 0x05    /* whose graphics' border and paper are reset */
 #define SQUIGGLE_GFX R_6DCC    /* the line between the picture and the text */
 #define FONT R_8822          /* the game's proportional font, from space */
 #define BORDCR R_5C48          /* the ROM's border colour variable */
@@ -141,12 +140,9 @@ static void reload_tables(void) {
  * only), the printing state, nobody told anything yet, the seed, the
  * score. */
 static void new_session(void) {
-  uint16_t gfx;
-  /* The first location's border and paper go black (the original does
-   * not check that it is found: it is). */
-  table_lookup(LOCATION_GFX, FIRST_LOCATION, &gfx);
-  mem[gfx] = 0x00;
-  mem[(uint16_t)(gfx + 1)] = 0x00;
+  /* The clearing is in the dark again (the original writes its picture's
+   * colours back to black, as the tape has them). */
+  recolour_picture(0, 0, 0);
   reload_tables();
   plat_border(0);
   mem[BORDCR] = 0x38;

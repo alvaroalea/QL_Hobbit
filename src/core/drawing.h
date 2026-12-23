@@ -34,6 +34,7 @@ typedef struct {
   uint8_t location;
   uint8_t data[2];
 } PictureEntry;
+#define PICTURE_ENTRY_SIZE 3 /* not sizeof: c68 rounds it up to 4 */
 
 #define SCREEN_ATTRS 0x5800 /* the data gives a cell by its Spectrum attribute address */
 
@@ -44,6 +45,11 @@ void draw_location_picture(uint8_t location);
 /* Draw the picture whose data is at the address. */
 void draw_picture(uint16_t data);
 uint16_t picture_length(uint16_t data);
+
+/* Give the picture whose data is at data another border colour and
+ * attribute (0: none). The original writes them into the data, which here
+ * is not in memory: it is read when the picture is wanted. */
+void recolour_picture(uint16_t data, uint8_t border, uint8_t attr);
 
 /* The pen. Each move goes one point, and is false (the pen staying) at
  * the edge of the picture. */

@@ -21,6 +21,9 @@ imágenes → memoria → velocidad → documentación.
 | Texto proporcional de 6 puntos (42 por línea); entrada a 8 | Como el original |
 | Solo C, sin ensamblador | El relleno en C ya es aceptable; el texto y el scroll no pesan (`memmove` < 1 %) |
 | Arrancando de microdrive, la partida va a `mdv2_`; si no, a la unidad del juego | El cartucho del juego va casi lleno y tiene abierto el fichero de datos |
+| Versión extendida como segundo ejecutable (`hobbit_x`) | El original queda igual; las imágenes son del usuario |
+| Imágenes en LZ4, una por fichero, descomprimidas en ensamblador a pantalla | 56 % del tamaño y 0,17 s por imagen; ver docs/asm/unpack.md |
+| Ninguna estructura de los datos se recorre con `sizeof` ni `puntero++` | c68 redondea los tamaños a par |
 | Requisito: ampliación de memoria (mínimo 160 KB en total) | En 128 KB no cabe: ver abajo |
 
 ## 128 KB: por qué no
@@ -31,6 +34,11 @@ solo se lograría con solapamientos (overlays) o reescribiendo en ensamblador
 los módulos grandes (`characters.c`, `actions.c`, `parser.c`, `executor.c`).
 
 ## Pendiente
+- [ ] Versión extendida: medir la carga en un QL real. Comprimida gana si el
+      disco da menos de unos 40 KB/s (ahorra ~7 KB por imagen y tarda 0,17 s
+      en descomprimir); en un disco duro rápido la imagen sin comprimir podría
+      ganar. sQLux no simula la velocidad del disco.
+- [ ] Versión extendida: el amanecer (imagen 23) no se ha visto jugando.
 - [ ] Probar en un QL real (nada se ha probado en hardware).
 - [ ] **Guardar en un cartucho** (real o imagen `.mdv`): sin verificar. La
       escritura de `.mdv` de sQLux falla hasta al formatear. Con carpetas

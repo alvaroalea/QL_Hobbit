@@ -8,6 +8,11 @@
 
 #include <stdlib.h>
 
+/* Is the player's location dark? */
+static bool location_is_dark(void) { return player_in_dark(); }
+
+#ifndef PICTURE_FILES
+
 /* ---------- the pen ----------
  * Byte arithmetic, as the original: y stops at 127 going up (bit 7 would
  * be set) and at 0 going down, x at 255 and 0. */
@@ -105,9 +110,6 @@ static uint16_t paint_path(uint16_t data, uint16_t cell, uint8_t paper) {
 
 /* ---------- the picture ---------- */
 
-/* Is the player's location dark? */
-static bool location_is_dark(void) { return player_in_dark(); }
-
 /* Start the picture whose data is at data: its border colour and
  * attribute, both 0 in the dark. False in the dark: the picture is not
  * drawn. */
@@ -154,13 +156,50 @@ void draw_picture(uint16_t data) {
   }
 }
 
+#endif
+
 /* The location's picture in the table, NULL if it has none. */
 static const PictureEntry *find_picture(uint8_t location) {
-  const PictureEntry *e;
-  for (e = (const PictureEntry *)&mem[PICTURE_TABLE]; e->location != 0xFF; e++)
-    if (e->location == location) return e;
+  uint16_t at;
+  for (at = PICTURE_TABLE; mem[at] != 0xFF; at += PICTURE_ENTRY_SIZE)
+    if (mem[at] == location) return (const PictureEntry *)&mem[at];
   return NULL;
 }
+
+static uint16_t recoloured;
+static uint8_t new_border, new_attr;
+
+void recolour_picture(uint16_t data, uint8_t border, uint8_t attr) {
+  recoloured = data;
+  new_border = border;
+  new_attr = attr;
+}
+
+#ifndef PICTURE_FILES
+void draw_location_picture(uint8_t location) {
+  uint16_t data, at;
+  const PictureEntry *e;
+  if (!mem[V_GRAPHICS]) {
+    mem[V_PICTURE_LOC] = 0xFF;
+    return;
+  }
+  e = find_picture(location);
+  mem[V_PICTURE_LOC] = e ? location : 0xFF;
+  if (!e) return;
+  data = LE16(e->data);
+  at = plat_picture(data, picture_length(data));
+  if (data == recoloured) {
+    mem[at] = new_border;
+    mem[(uint16_t)(at + 1)] = new_attr;
+  }
+  draw_picture(at);
+}
+
+#else
+
+/* The pictures are files (plat_show_picture): their number is the place in
+ * the table, from 1; the recoloured one has a file of its own, after them. */
+enum { PICTURE_RECOLOURED = 23 };
 
 void draw_location_picture(uint8_t location) {
   const PictureEntry *e;
@@ -170,5 +209,14 @@ void draw_location_picture(uint8_t location) {
   }
   e = find_picture(location);
   mem[V_PICTURE_LOC] = e ? location : 0xFF;
-  if (e) draw_picture(plat_picture(LE16(e->data), picture_length(LE16(e->data))));
+  if (!e) return;
+  plat_border(0);
+  if (location_is_dark())
+    vid_pic_begin(0);
+  else
+    plat_show_picture(LE16(e->data) == recoloured
+                          ? PICTURE_RECOLOURED
+                          : (int)((const uint8_t *)e - &mem[PICTURE_TABLE]) / PICTURE_ENTRY_SIZE + 1);
 }
+
+#endif

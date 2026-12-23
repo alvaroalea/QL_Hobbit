@@ -39,6 +39,11 @@ only in the sQLux emulator, not on real hardware.
 make images TZX="your tape.tzx"   # build/ql/hobbit.img, .mdv and .win
 ```
 
+**Extended version:** with your own pictures (256×128 PNGs in the QL's colours
+in `extended/gimp/`), `make images` also puts `hobbit_x` on the floppy and the
+hard disk: it loads LZ4-packed pictures instead of drawing them, and the `boot`
+program asks which to run.
+
 Boot from the image (`boot` loads and runs the game). The data file is found
 with the SuperBASIC variable `D$` (default `mdv1_`). Games are saved as
 `hobbit_sav` on the same drive, except when started from microdrive: then they

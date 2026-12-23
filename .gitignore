@@ -13,6 +13,11 @@ __pycache__/
 *.rom
 tools/mem.bin
 
+# The extended version's pictures: only the PNGs the game is built from go
+# in git, not the originals nor the GIMP files
+extended/acuarela/
+extended/gimp/*.xcf
+
 # The disassembly used as the map (pobtastic/hobbit): fetch it yourself
 reference/
 

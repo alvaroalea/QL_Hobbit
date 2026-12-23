@@ -46,7 +46,44 @@ $(QLB)/hobbit_scr: tools/ql/layout.py
 	@mkdir -p $(QLB)
 	python3 -I tools/ql/layout.py screen "$(TZX)" $@
 
-images: ql
+# hobbit_x, the extended game: the location pictures and the loading screen
+# come from files made from extended/gimp/*.png (your own pictures).
+PNG_DIR ?= extended/gimp
+XDIR := $(QLB)/objx
+XOBJ := $(filter-out $(QLB)/obj/drawing.o $(QLB)/obj/plat_ql.o,$(QLOBJ)) \
+        $(XDIR)/drawing_x.o $(XDIR)/plat_x.o $(XDIR)/unpack_a.o
+
+$(XDIR)/drawing_x.o: src/core/drawing.c $(HDRS)
+	@mkdir -p $(XDIR); rm -f $@
+	cd $(XDIR) && $(QCC) $(QLFLAGS) -DPICTURE_FILES -I../../../src/core -I../../../src/ql -c ../../../$< -o drawing_x.o
+	@test -f $@
+
+$(XDIR)/plat_x.o: src/ql/plat_ql.c $(HDRS)
+	@mkdir -p $(XDIR); rm -f $@
+	cd $(XDIR) && $(QCC) $(QLFLAGS) -DPICTURE_FILES -I../../../src/core -I../../../src/ql -c ../../../$< -o plat_x.o
+	@test -f $@
+
+$(XDIR)/unpack_a.o: src/ql/unpack_a.s
+	@mkdir -p $(XDIR); rm -f $@
+	cd $(XDIR) && $(QCC) -c ../../../$< -o unpack_a.o
+	@test -f $@
+
+$(QLB)/hobbit_x: $(XOBJ)
+	rm -f $@
+	cp $(filter $(QLB)/obj/%,$(XOBJ)) $(XDIR)/
+	cd $(XDIR) && $(QCC) $(QLFLAGS) $(notdir $(XOBJ)) -ms -o ../hobbit_x
+	@test -f $@
+
+$(QLB)/packed/.done: $(wildcard $(PNG_DIR)/*.png) tools/ql/png2ql.py tools/ql/lz4pack.py
+	$(PY_PIL) tools/ql/png2ql.py $(PNG_DIR) $(QLB)/raw
+	$(PY_PIL) tools/ql/lz4pack.py $(QLB)/raw $(QLB)/packed
+	@touch $@
+
+extended: $(QLB)/hobbit_x $(QLB)/packed/.done
+
+PY_PIL ?= /usr/bin/python3
+# the floppy and the hard disk carry the extended game if the PNGs are there
+images: ql $(if $(wildcard $(PNG_DIR)/00_*.png),extended)
 	sh tools/ql/images.sh
 
 pc: tmp/pc/hobbit-core
@@ -56,4 +93,4 @@ tmp/pc/hobbit-core: $(wildcard src/core/* src/pc/* src/ql/vid.c)
 pctest: pc
 	sh tests/core.sh "$(TZX)"
 
-.PHONY: ql images pc pctest
+.PHONY: ql extended images pc pctest

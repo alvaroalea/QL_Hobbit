@@ -34,3 +34,31 @@ probado en un QL real.**
     donde el juego). Imágenes regeneradas. sQLux, 640 KB: guardar y cargar en
     disquete; guardar, verificar y cargar con carpetas como `mdv1_`/`mdv2_`;
     cargar desde una imagen `.mdv` en `mdv2_` arrancando de `hobbit.mdv`.
+13. **Fallo corregido**: cada partida nueva (y el amanecer) escribía en la
+    cabecera de la imagen 5, fuera de la memoria reservada en el port. La
+    guarda del PC solo protegía por debajo; con guarda también por encima los
+    guiones fallaban, y tras el arreglo (`recolour_picture`) pasan los 62. La
+    imagen de día se compara también en `tests/pictures.sh` (PC). El
+    amanecer no se ha provocado jugando.
+14. **PNG de todas las imágenes** en `reference/imagenes/` (fuera de git).
+15. **Acuarelas a modo 8** (`extended/acuarela` → `extended/gimp`, fuera de
+    git): `tools/ql/acuarela.py`, saturación ×2, 256×256 la pantalla de carga
+    y 256×128 las 23 imágenes; un PNG (capa `ATK=75`) y un `.xcf` con 9 capas
+    de tramado de cada una. Ejecutado en el PC; dos `.xcf` abiertos en GIMP 3.
+    El juego todavía no las usa.
+16. **Versión extendida**: `tools/ql/png2ql.py` (PNG → bytes de pantalla),
+    `lz4pack.py` (409600 → 230416 bytes, 56 %), `src/ql/unpack_a.s` (probado:
+    docs/asm/unpack.md), `hobbit_x`, y elección en el `boot` de disquete y
+    `.win`. sQLux, 640 KB: menú, ambas opciones, pantalla de carga e imágenes.
+17. **Fallo grave corregido** (estaba en las imágenes entregadas antes): c68
+    redondea `sizeof` a par, y la búsqueda de imágenes (de 4 en 4 en vez de 3)
+    y la de personajes (de 8 en 8 en vez de 7) fallaban solo en el QL: casi
+    ninguna localización tenía su imagen (negro, basura o cuelgue) y los
+    personajes no seguían sus guiones como debían. Las pruebas de PC (gcc) no
+    podían verlo. Nueva prueba `tests/core_ql.sh`: 2065 órdenes de
+    `tests/scripts` con los objetos de c68 en sQLux y con gcc; salidas
+    idénticas tras el arreglo, distintas desde la primera orden sin él.
+18. **Imágenes propias a `extended/`** (`acuarela/` y `gimp/`, antes en
+    `reference/`; los pasos anteriores ya las citan en su sitio nuevo). En git van
+    solo los `.png` de `extended/gimp`; `acuarela/` y los `.xcf` están en
+    `.gitignore` (decisión del usuario).

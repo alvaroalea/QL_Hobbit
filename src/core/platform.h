@@ -57,6 +57,10 @@ void plat_reload(uint16_t start, uint16_t len);
 /* A picture's len bytes of data, at data in the original: where in mem
  * they now are. (Above PICTURE_BUF the data is not all in memory.) */
 uint16_t plat_picture(uint16_t data, uint16_t len);
+#ifdef PICTURE_FILES
+/* Show picture n (1-23) from its file over the picture area. */
+void plat_show_picture(int n);
+#endif
 
 /* Start the game again (every death, QUIT and tape error). Never returns. */
 void plat_restart(void);

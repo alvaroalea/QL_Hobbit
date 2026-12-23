@@ -97,7 +97,10 @@ typedef struct {
   uint8_t threshold;
   uint8_t below[2];    /* routine run while below the threshold */
 } TimedEvent;
-#define TIMED_EVENT_SIZE 7 /* not sizeof: c68 rounds it up to 8 */
+/* Table entries are stepped through with these, never with sizeof or ++ on
+ * a pointer to the struct: c68 rounds sizes up to even (tests/layout.sh). */
+#define CHARACTER_SIZE 7
+#define TIMED_EVENT_SIZE 7
 #define TIMED_EVENTS 0xCA84 /* $FF ends */
 
 #define LOCATION_EVENTS 0xC78E /* [location][routine] triples, $FF ends */
